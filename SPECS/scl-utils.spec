@@ -1,28 +1,37 @@
-Summary:	Utilities for alternative packaging
-Name:		scl-utils
-Version:	20130529
-Release:	1%{?dist}
-License:	GPLv2+
-Group:		Applications/File
-URL:		https://fedorahosted.org/released/scl-utils/
-Source0:	https://fedorahosted.org/released/scl-utils/%{name}-%{version}.tar.gz
-Source1:	macros.scl-filesystem
-Buildroot:	%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
+Summary: Utilities for alternative packaging
+Name: scl-utils
+Version: 20130529
+Release: 5%{?dist}
+License: GPLv2+
+Group: Applications/File
+URL: https://fedorahosted.org/released/scl-utils/
+Source0: https://fedorahosted.org/released/scl-utils/%{name}-%{version}.tar.gz
+Source1: macros.scl-filesystem
+Source2: scl_source
+Patch0: 0001-Rename-attr-macros-so-they-are-correctly-named.patch
+Patch1: 0002-Implement-as-a-command-separator.patch
+Patch2: 0003-Mention-environment-modifying-commands-in-the-man-pa.patch
+Patch3: 0004-Check-whether-a-file-was-created-when-doing-mkstemp-.patch
+Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 %description
 Run-time utility for alternative packaging.
 
 %package build
-Summary:	RPM build macros for alternative packaging
-Group:		Applications/File
-Requires:	iso-codes
-Requires:	redhat-rpm-config
+Summary: RPM build macros for alternative packaging
+Group: Applications/File
+Requires: iso-codes
+Requires: redhat-rpm-config
 
 %description build
 Essential RPM build macros for alternative packaging.
 
 %prep
 %setup -q
+%patch0 -p1 -b .attr-names
+%patch1 -p1 -b .command-separator
+%patch2 -p1 -b .env-variables-man
+%patch3 -p1 -b .coverity-mkstemp
 
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS" LDFLAGS="$RPM_LD_FLAGS"
@@ -38,6 +47,7 @@ mkdir -p %buildroot/opt/rh
 install -d -m 755 %buildroot%{_mandir}/man1
 make install DESTDIR=%buildroot
 cat %SOURCE1 >> %buildroot%{_sysconfdir}/rpm/macros.scl
+install -m 755 %SOURCE2 %buildroot%{_bindir}/scl_source
 
 # remove brp-python-hardlink invocation as it is not present in RHEL5
 %if 0%{?rhel} == 5
@@ -50,10 +60,11 @@ rm -rf %buildroot
 %files
 %defattr(-,root,root,-)
 %dir /opt/rh
-%dir %{_sysconfdir}/scl/conf
+%{_sysconfdir}/scl/conf
 %dir %{_sysconfdir}/scl/prefixes
 %{_bindir}/scl
 %{_bindir}/scl_enabled
+%{_bindir}/scl_source
 %{_mandir}/man1/*
 %{_sysconfdir}/bash_completion.d/scl.bash
 
@@ -68,6 +79,23 @@ rm -rf %buildroot
 %{_rpmconfigdir}/brp-scl-python-bytecompile
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 20130529-5
+- Mass rebuild 2014-01-24
+
+* Tue Jan 14 2014 Jan Zeleny <jzeleny@redhat.com> - 20130529-4
+- fixed some coverity-reported bugs (related: #1032616)
+- a note about env. variables in man page (#968954)
+- drop the /var/spool/uucp from the default fs structure (#1033674)
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 20130529-3
+- Mass rebuild 2013-12-27
+
+* Thu Nov 21 2013 Jan Zeleny <jzeleny@redhat.com> - 20130529-2
+- add scl_source script for intercollection dependencies (#1032444)
+- updated macros in macros.scl-filesystem (#1032451, #1032451)
+- add delimiter between collections and command (#1032460)
+- fix the name of attr macros (#1023628)
+
 * Wed May 29 2013 Jan Zeleny <jzeleny@redhat.com> - 20130529-1
 - changed the upstream tarball location
 - update to 20130529
