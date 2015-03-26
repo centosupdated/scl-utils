@@ -1,7 +1,7 @@
 Summary: Utilities for alternative packaging
 Name: scl-utils
 Version: 20130529
-Release: 9%{?dist}
+Release: 17%{?dist}
 License: GPLv2+
 Group: Applications/File
 URL: https://fedorahosted.org/released/scl-utils/
@@ -96,6 +96,37 @@ rm -rf %buildroot
 %{_rpmconfigdir}/brp-scl-python-bytecompile
 
 %changelog
+* Thu Mar 08 2015 Lubos Karddos <lkardos@redhat.com> - 20130529-17
+- Remove /uucp/ from directory structure.
+
+* Thu Mar 05 2015 Lubos Karddos <lkardos@redhat.com> - 20130529-16
+- Remove /scls/ from macros  _sysconfdir, _sharedstatedir and _localstatedir
+
+* Tue Jan 27 2015 Lubos Karddos <lkardos@redhat.com> - 20130529-15
+- fixed wrong syntax of or-operator in scl.attr
+
+* Tue Jan 06 2015 Jan Zeleny <jzeleny@redhat.com> - 20142529-14
+- remove the vendor prefix from %%scl_install
+
+* Tue Jan 06 2015 Jan Zeleny <jzeleny@redhat.com> - 20130529-13
+- bump the version to get in sync with 7.1 branch
+- Reflect the state of %%nfsmountable macro in collections' rpm macro files
+- escape all the %% chars in changelog
+
+* Mon Jan 05 2015 Jan Zeleny <jzeleny@redhat.com> - 20132529-13
+- after a thorough discussion with scl maintainers, revert the vendor prefix
+  in package names
+
+* Fri Dec 12 2014 Jan Zeleny <jzeleny@redhat.com> - 20132529-12
+- the second half of the macro rename
+
+* Fri Dec 12 2014 Jan Zeleny <jzeleny@redhat.com> - 20130529-11
+- renamed %%scl_pkg_prefix to %%scl_full_prefix (#1167042)
+
+* Fri Dec 05 2014 Lubos Kardos <lkardos@redhat.com> - 20130529-10
+- Allow to use vendor prefix in packages names
+- Include %%nfsmountable macro into scl's rpm macros file
+
 * Wed Oct 23 2014 Lubos Kardos <lkardos@redhat.com - 20130529-9
 - "filesystem" is now symlink to file "filelist"
 
@@ -112,9 +143,9 @@ Support for importing collections from NFS mounts
 
 * Tue Aug 26 2014 Jan Zeleny <jzeleny@redhat.com> - 20130529-6
 Catch up with Fedora and RHEL6
-- add automatic Provides: scl-package(%scl) to all scl packages
+- add automatic Provides: scl-package(%%scl) to all scl packages
   (except for metapackages)
-- add automatic Requires: %scl_runtime to all scl packages
+- add automatic Requires: %%scl_runtime to all scl packages
   (except for metapackages)
 - the "filesystem" file renamed back to "filelist"
 - add correct dependencies to debug packages.
@@ -126,7 +157,7 @@ Catch up with Fedora and RHEL6
 - add the command set to register/deregister collection
 - fix missing allocation check in read_script_output()
 - drop recursive ownership of /usr/lib within SCL root
-- introduce %scl_dependency_generators macro
+- introduce %%scl_dependency_generators macro
 
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 20130529-5
 - Mass rebuild 2014-01-24
