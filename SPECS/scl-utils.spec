@@ -3,7 +3,7 @@
 Name:       scl-utils
 Epoch:      1
 Version:    2.0.2
-Release:    8%{dist}
+Release:    11%{?dist}
 Summary:    Utilities for alternative packaging
 
 License:    GPLv2+
@@ -17,6 +17,7 @@ Buildrequires:  rpm-devel
 Requires:   %{_bindir}/modulecmd
 
 Patch1:     0003-Scl-utils-layout-patch-from-fedora-famillecollet.com.patch
+Patch2:     0004-define-macro-python-explicitly.patch
 
 %description
 Run-time utility for alternative packaging.
@@ -79,6 +80,17 @@ ln -s prefixes conf
 %{_rpmconfigdir}/brp-scl-python-bytecompile
 
 %changelog
+* Fri Aug 16 2019 Pavlina Moravcova Varekova <pmoravco@redhat.com> - 1:2.0.2-11
+- reverted sci-utils-build own the pkgconfig directory (#1431962)
+
+* Tue Jul 30 2019 Pavlina Moravcova Varekova <pmoravco@redhat.com> - 1:2.0.2-10
+- use %%__python3 instead of macro %%__python (#1733526)
+- corrected unescaped per-cent character in the changelog (#1734103)
+
+* Tue Jul 02 2019 Pavlina Moravcova Varekova <pmoravco@redhat.com> - 1:2.0.2-9
+- use %%{?dist} instead of %%{dist} (#1725774)
+- scl-utils-build own the pkgconfig directory by %%scl_files (#1431962)
+
 * Wed May 22 2019 Pavlina Moravcova Varekova <pmoravco@redhat.com> - 1:2.0.2-8
 - Own directory /etc/scl (#1616405)
 
