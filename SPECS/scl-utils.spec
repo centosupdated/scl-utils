@@ -3,7 +3,7 @@
 Name:       scl-utils
 Epoch:      1
 Version:    2.0.2
-Release:    13%{?dist}
+Release:    14%{?dist}
 Summary:    Utilities for alternative packaging
 
 License:    GPLv2+
@@ -20,6 +20,7 @@ Patch1:     0003-Scl-utils-layout-patch-from-fedora-famillecollet.com.patch
 Patch2:     0004-define-macro-python-explicitly.patch
 Patch3:     BZ-1618803-adapt-env-parser-to-new-module-output.patch
 Patch4:     BZ-1927971-let-scl_source-behave-with-errexit.patch
+Patch5:     BZ-1867135-print-scl_source-errors-to-stderr.patch
 
 %description
 Run-time utility for alternative packaging.
@@ -82,6 +83,9 @@ ln -s prefixes conf
 %{_rpmconfigdir}/brp-scl-python-bytecompile
 
 %changelog
+* Tue Jul 13 2021 Michal Domonkos <mdomonko@redhat.com> - 1:2.0.2-14
+- Print scl_source errors to stderr (#1867135)
+
 * Tue Feb 16 2021 Michal Domonkos <mdomonko@redhat.com> - 1:2.0.2-13
 - Let scl_source behave when -e/errexit is set (#1927971, James E. Flemer)
 
