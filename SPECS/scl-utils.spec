@@ -3,7 +3,7 @@
 Name:       scl-utils
 Epoch:      1
 Version:    2.0.2
-Release:    14%{?dist}
+Release:    15%{?dist}
 Summary:    Utilities for alternative packaging
 
 License:    GPLv2+
@@ -21,6 +21,7 @@ Patch2:     0004-define-macro-python-explicitly.patch
 Patch3:     BZ-1618803-adapt-env-parser-to-new-module-output.patch
 Patch4:     BZ-1927971-let-scl_source-behave-with-errexit.patch
 Patch5:     BZ-1867135-print-scl_source-errors-to-stderr.patch
+Patch6:     BZ-1967686-do-not-error-out-on-SIGINT.patch
 
 %description
 Run-time utility for alternative packaging.
@@ -83,6 +84,9 @@ ln -s prefixes conf
 %{_rpmconfigdir}/brp-scl-python-bytecompile
 
 %changelog
+* Thu Feb 17 2022 Michal Domonkos <mdomonko@redhat.com> - 1:2.0.2-15
+- Don't error out when command receives SIGINT (#1967686)
+
 * Tue Jul 13 2021 Michal Domonkos <mdomonko@redhat.com> - 1:2.0.2-14
 - Print scl_source errors to stderr (#1867135)
 
